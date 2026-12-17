@@ -800,7 +800,6 @@
   <script>
     const FB_PAGE_URL = 'https://www.facebook.com/share/1JtDPgkNf3/';
     const FALLBACK_EXTENSIONS = ['.webp', '.png', '.jpg', '.jpeg', '.PNG', '.WEBP'];
-
     // -------------------- Supabase Inquiry Logging --------------------
     const SUPABASE_URL = 'https://edqodwbhfhqouvnurloi.supabase.co';
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_mS90S89XPSWlIkEcK4dbnA_agwLMAH4';
@@ -1643,8 +1642,8 @@
 
       formError.classList.add('hidden');
       const { subjectLine, body } = buildFormattedInquiry();
-      saveInquiryToSupabase();
       const mailtoUrl = `mailto:jandje.creativ@gmail.com?subject=${encodeURIComponent(subjectLine)}&body=${encodeURIComponent(body)}`;
+      saveInquiryToSupabase();
       window.location.href = mailtoUrl;
       showToast('Opening your email app with your tailored inquiry...');
     });
@@ -1662,6 +1661,7 @@
       saveInquiryToSupabase();
       const copied = copyTextToClipboard(body);
       if (copied) {
+        saveInquiryToSupabase();
         showToast('Tailored inquiry copied! Paste it into Messenger or SMS.');
       } else {
         showToast('Could not copy automatically. Please copy your message manually.');
@@ -1675,7 +1675,6 @@
 
       if (hasDetails) {
         const { body } = buildFormattedInquiry();
-        saveInquiryToSupabase();
         copyTextToClipboard(body);
         showToast('Tailored inquiry copied — paste it right into our Facebook chat!');
       } else {
