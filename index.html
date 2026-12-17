@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jandje Co. | Creativ • HABI • YARI del Cuero</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand-logo">JANDJE <span>CO.</span></a>
+      <nav class="nav-links">
+        <a href="#catalog">Catalog</a>
+        <a href="#inquiry">Inquire</a>
+      </nav>
+      <button id="bagToggle" class="bag-btn" aria-label="Open Inquiry Bag">
+        Bag (<span id="bagCount">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">Valladolid, Carcar City, Cebu</p>
+      <h1>Everyday essentials, custom apparel &amp; crafted leather.</h1>
+      <p class="hero-sub">
+        Explore our three collections—<strong>Creativ</strong> custom uniforms &amp; apparel,
+        <strong>HABI</strong> ready-to-wear classics, and <strong>YARI del Cuero</strong> leather goods.
+      </p>
+      <div class="hero-actions">
+        <a href="#catalog" class="btn btn-primary">Browse Catalog</a>
+        <a href="#inquiry" class="btn btn-outline">Send an Inquiry</a>
+      </div>
+    </div>
+  </section>
+
+  <main id="catalog" class="container section">
+    <div class="section-header">
+      <h2>Collections</h2>
+      <div class="filter-tabs" role="tablist">
+        <button class="tab active" data-brand="All">All</button>
+        <button class="tab" data-brand="Creativ">Creativ</button>
+        <button class="tab" data-brand="HABI">HABI</button>
+        <button class="tab" data-brand="YARI del Cuero">YARI del Cuero</button>
+      </div>
+    </div>
+
+    <div id="productGrid" class="product-grid"></div>
+  </main>
+
+  <section id="inquiry" class="section inquiry-section">
+    <div class="container inquiry-grid">
+      <div class="inquiry-info">
+        <h2>Request a Quote</h2>
+        <p>Add items to your Inquiry Bag or message us directly with your sizes, quantities, and custom design notes.</p>
+        <ul class="contact-list">
+          <li><strong>Phone:</strong> <a href="tel:09393241628">0939 324 1628</a></li>
+          <li><strong>Email:</strong> <a href="mailto:jandje.creativ@gmail.com">jandje.creativ@gmail.com</a></li>
+          <li><strong>Hours:</strong> Mon–Sun, 8:00 AM – 8:00 PM</li>
+          <li><strong>Location:</strong> Valladolid, Carcar City, Cebu</li>
+        </ul>
+        <a
+          id="fbDirectLink"
+          href="https://www.facebook.com/share/1JtDPgkNf3/"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-outline"
+        >
+          Message us on Facebook
+        </a>
+      </div>
+
+      <form id="inquiryForm" class="inquiry-form">
+        <label>
+          Full Name
+          <input type="text" id="custName" required placeholder="Juan Dela Cruz" />
+        </label>
+        <label>
+          Phone or Email
+          <input type="text" id="custContact" required placeholder="09XX XXX XXXX or email" />
+        </label>
+        <label>
+          Selected Items
+          <textarea id="selectedItemsField" rows="3" placeholder="Add items from the catalog or type them here"></textarea>
+        </label>
+        <label>
+          Notes (Sizes, Quantities, Colors)
+          <textarea id="custNotes" rows="3" placeholder="e.g., 20 pcs Dri-Fit polos (M–XL), logo on left chest"></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary full-width">Submit Inquiry</button>
+        <p id="formStatus" class="form-status" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Slide-out Inquiry Bag -->
+  <aside id="bagDrawer" class="bag-drawer" aria-hidden="true">
+    <div class="bag-header">
+      <h3>Inquiry Bag</h3>
+      <button id="closeBag" class="icon-btn" aria-label="Close Bag">&times;</button>
+    </div>
+    <div id="bagItems" class="bag-items"></div>
+    <div class="bag-footer">
+      <button id="proceedInquiry" class="btn btn-primary full-width">Send Bag to Inquiry Form</button>
+    </div>
+  </aside>
+  <div id="bagBackdrop" class="bag-backdrop"></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Jandje Co. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
