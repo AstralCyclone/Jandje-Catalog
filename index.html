@@ -1,118 +1,1650 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jandje Co. | Creativ • HABI • YARI del Cuero</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>JANDJE COLLECTIVE | Creativ • HABI • YARI del Cuero</title>
+  <meta name="description" content="Jandje Collective unites three Cebu-based craft and apparel houses in Valladolid, Carcar City: Creativ (custom apparel & teamwear), HABI (everyday ready-to-wear essentials), and YARI del Cuero (handcrafted leather bags & accessories)." />
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Palette & Typography -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#FBF8F3',
+            sand: '#EFE8DC',
+            espresso: '#231B16',
+            cognac: '#9A5B32',
+            cognacHover: '#7E4826',
+            taupe: '#6E5F54',
+            borderWarm: '#E2D8C8',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
 </head>
-<body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#" class="brand-logo">JANDJE <span>CO.</span></a>
-      <nav class="nav-links">
-        <a href="#catalog">Catalog</a>
-        <a href="#inquiry">Inquire</a>
-      </nav>
-      <button id="bagToggle" class="bag-btn" aria-label="Open Inquiry Bag">
-        Bag (<span id="bagCount">0</span>)
-      </button>
+<body class="bg-alabaster text-espresso font-sans antialiased selection:bg-cognac selection:text-alabaster overflow-x-hidden">
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-alabaster/92 backdrop-blur-md border-b border-borderWarm/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Wordmark Lockup -->
+        <a href="#top" class="flex flex-col group focus:outline-none">
+          <span class="font-serif text-2xl sm:text-3xl font-semibold uppercase tracking-[0.14em] text-espresso group-hover:text-cognac transition-colors">
+            JANDJE COLLECTIVE
+          </span>
+          <span class="text-[10px] sm:text-xs uppercase tracking-[0.24em] text-taupe -mt-0.5">
+            CREATIV • HABI • YARI DEL CUERO
+          </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center space-x-7" aria-label="Primary Navigation">
+          <a href="#featured" class="text-sm font-medium text-taupe hover:text-espresso transition-colors">Featured</a>
+          <a href="#brands" class="text-sm font-medium text-taupe hover:text-espresso transition-colors">Brands</a>
+          <a href="#lookbook" class="text-sm font-medium text-taupe hover:text-espresso transition-colors">Lookbook</a>
+          <a href="#inquire" class="text-sm font-medium text-taupe hover:text-espresso transition-colors">Inquire</a>
+
+          <!-- Facebook Page Icon Link -->
+          <a
+            href="https://www.facebook.com/share/1JtDPgkNf3/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Visit Jandje Collective on Facebook"
+            title="Visit Jandje Collective on Facebook"
+            class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-sand text-espresso hover:bg-cognac hover:text-alabaster transition-colors duration-200"
+          >
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22 12.07C22 6.48 17.52 2 11.93 2 6.35 2 1.87 6.48 1.87 12.07c0 4.99 3.64 9.13 8.4 9.93v-7.03H7.74v-2.9h2.53V9.85c0-2.5 1.49-3.88 3.77-3.88 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.9h-2.34V22c4.76-.8 8.4-4.94 8.4-9.93z"/>
+            </svg>
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center p-3 rounded-xl text-espresso hover:bg-sand focus:outline-none transition-colors cursor-pointer">
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-alabaster border-b border-borderWarm px-4 pt-2 pb-6 space-y-2 shadow-lg">
+      <a href="#featured" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-espresso hover:bg-sand transition-colors">Featured</a>
+      <a href="#brands" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-espresso hover:bg-sand transition-colors">Brands</a>
+      <a href="#lookbook" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-espresso hover:bg-sand transition-colors">Lookbook</a>
+      <a href="#inquire" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-espresso hover:bg-sand transition-colors">Inquire</a>
+      <a
+        href="https://www.facebook.com/share/1JtDPgkNf3/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mobile-nav-link flex items-center gap-2.5 px-4 py-3 rounded-xl text-base font-medium text-cognac hover:bg-sand transition-colors"
+      >
+        <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M22 12.07C22 6.48 17.52 2 11.93 2 6.35 2 1.87 6.48 1.87 12.07c0 4.99 3.64 9.13 8.4 9.93v-7.03H7.74v-2.9h2.53V9.85c0-2.5 1.49-3.88 3.77-3.88 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.9h-2.34V22c4.76-.8 8.4-4.94 8.4-9.93z"/>
+        </svg>
+        Visit Our Facebook Page
+      </a>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="container">
-      <p class="eyebrow">Valladolid, Carcar City, Cebu</p>
-      <h1>Everyday essentials, custom apparel &amp; crafted leather.</h1>
-      <p class="hero-sub">
-        Explore our three collections—<strong>Creativ</strong> custom uniforms &amp; apparel,
-        <strong>HABI</strong> ready-to-wear classics, and <strong>YARI del Cuero</strong> leather goods.
-      </p>
-      <div class="hero-actions">
-        <a href="#catalog" class="btn btn-primary">Browse Catalog</a>
-        <a href="#inquiry" class="btn btn-outline">Send an Inquiry</a>
-      </div>
-    </div>
-  </section>
+  <main id="top">
+    <!-- ==================== 1. EDITORIAL HERO SECTION ==================== -->
+    <section class="relative pt-14 pb-20 sm:pt-20 sm:pb-24 lg:pt-28 lg:pb-28 overflow-hidden">
+      <!-- Warm Ambient Glows -->
+      <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-sand/90 blur-3xl"></div>
+      <div class="pointer-events-none absolute bottom-0 -left-24 w-80 h-80 rounded-full bg-cognac/10 blur-3xl"></div>
 
-  <main id="catalog" class="container section">
-    <div class="section-header">
-      <h2>Collections</h2>
-      <div class="filter-tabs" role="tablist">
-        <button class="tab active" data-brand="All">All</button>
-        <button class="tab" data-brand="Creativ">Creativ</button>
-        <button class="tab" data-brand="HABI">HABI</button>
-        <button class="tab" data-brand="YARI del Cuero">YARI del Cuero</button>
-      </div>
-    </div>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center">
+          <!-- Location Eyebrow -->
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sand border border-borderWarm text-xs font-medium uppercase tracking-[0.22em] text-taupe mb-8">
+            <span class="w-1.5 h-1.5 rounded-full bg-cognac"></span>
+            Valladolid, Carcar City, Cebu
+          </div>
 
-    <div id="productGrid" class="product-grid"></div>
+          <!-- Editorial Display Headline -->
+          <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-medium tracking-tight text-espresso leading-[1.06] mb-6">
+            Three Cebu Craft Houses, <span class="italic text-cognac">One Shared Standard</span>.
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="text-base sm:text-lg text-taupe max-w-2xl mx-auto leading-relaxed mb-10">
+            Crafted in Valladolid, Carcar City, <strong class="font-medium text-espresso">Jandje Collective</strong> unites three complementary labels: custom apparel &amp; teamwear by <strong class="font-medium text-espresso">Creativ</strong>, everyday ready-to-wear essentials by <strong class="font-medium text-espresso">HABI</strong>, and handcrafted leather bags &amp; accessories by <strong class="font-medium text-espresso">YARI del Cuero</strong>.
+          </p>
+
+          <!-- Primary & Secondary CTAs -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="#lookbook" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full bg-espresso text-alabaster text-sm font-medium tracking-wide hover:bg-cognac transition-colors duration-200 shadow-md">
+              Explore the Lookbook
+            </a>
+            <a href="#inquire" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full bg-transparent border border-espresso/30 text-espresso text-sm font-medium tracking-wide hover:border-espresso hover:bg-sand/70 transition-all duration-200">
+              Start an Inquiry
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. FEATURED COLLECTIONS SECTION (#featured) ==================== -->
+    <section id="featured" class="scroll-mt-24 py-20 sm:py-24 bg-sand/75 border-y border-borderWarm/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div class="max-w-2xl">
+            <p class="text-xs font-semibold uppercase tracking-[0.24em] text-cognac mb-3">Featured Collections</p>
+            <h2 class="font-serif text-3xl sm:text-5xl font-medium text-espresso leading-tight">
+              Three Labels, Crafted to Complement
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-taupe max-w-md leading-relaxed">
+            Discover our flagship collections—each rooted in thoughtful Filipino craftsmanship and designed for modern everyday life.
+          </p>
+        </div>
+
+        <!-- 3-Card Editorial Magazine Spread -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+          <!-- Featured 1: Creativ -->
+          <article class="group flex flex-col bg-alabaster rounded-3xl overflow-hidden border border-borderWarm shadow-sm hover:shadow-xl transition-all duration-300">
+            <div class="relative aspect-[4/3] bg-sand overflow-hidden">
+              <img
+                src="images/creativ-custom/creativ-4.jpeg"
+                data-expected-src="images/creativ-custom/creativ-4.jpeg"
+                data-brand="Creativ"
+                data-title="You Design. We Create."
+                alt="Creativ — You Design. We Create."
+                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                onerror="handleImageError(this)"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-espresso/75 via-espresso/15 to-transparent pointer-events-none"></div>
+              <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-alabaster/95 backdrop-blur-sm text-[11px] font-semibold uppercase tracking-wider text-espresso">
+                01 • Creativ
+              </span>
+              <div class="absolute bottom-4 left-5 right-5 pointer-events-none">
+                <p class="font-serif text-2xl sm:text-3xl italic font-medium text-alabaster leading-tight drop-shadow-sm">
+                  “You Design. We Create.”
+                </p>
+              </div>
+            </div>
+
+            <div class="p-7 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif text-2xl font-semibold text-espresso mb-2">Creativ</h3>
+                <p class="text-sm text-taupe leading-relaxed mb-6">
+                  Custom sublimation polos, LGU &amp; corporate uniforms, sports jerseys, and group hoodies tailored to your exact identity.
+                </p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onclick="viewBrandInLookbook('creativ')"
+                  class="py-3 px-4 rounded-full bg-sand text-espresso text-xs sm:text-sm font-semibold hover:bg-borderWarm transition-colors cursor-pointer"
+                >
+                  View Collection
+                </button>
+                <button
+                  type="button"
+                  onclick="goToInquiry('Creativ', 'featured-creativ', event)"
+                  class="py-3 px-4 rounded-full bg-espresso text-alabaster text-xs sm:text-sm font-semibold hover:bg-cognac transition-colors cursor-pointer"
+                >
+                  Inquire
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Featured 2: HABI -->
+          <article class="group flex flex-col bg-alabaster rounded-3xl overflow-hidden border border-borderWarm shadow-sm hover:shadow-xl transition-all duration-300">
+            <div class="relative aspect-[4/3] bg-sand overflow-hidden">
+              <img
+                src="images/habi-classics/hoodie-1.webp"
+                data-expected-src="images/habi-classics/hoodie-1.webp"
+                data-brand="HABI"
+                data-title="Woven for the Everyday."
+                alt="HABI — Woven for the Everyday."
+                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                onerror="handleImageError(this)"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-espresso/75 via-espresso/15 to-transparent pointer-events-none"></div>
+              <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-alabaster/95 backdrop-blur-sm text-[11px] font-semibold uppercase tracking-wider text-espresso">
+                02 • HABI
+              </span>
+              <div class="absolute bottom-4 left-5 right-5 pointer-events-none">
+                <p class="font-serif text-2xl sm:text-3xl italic font-medium text-alabaster leading-tight drop-shadow-sm">
+                  “Woven for the Everyday.”
+                </p>
+              </div>
+            </div>
+
+            <div class="p-7 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif text-2xl font-semibold text-espresso mb-2">HABI</h3>
+                <p class="text-sm text-taupe leading-relaxed mb-6">
+                  Ready-to-wear heavyweight hoodies and structured cotton tees in timeless earth and neutral tones.
+                </p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onclick="viewBrandInLookbook('habi')"
+                  class="py-3 px-4 rounded-full bg-sand text-espresso text-xs sm:text-sm font-semibold hover:bg-borderWarm transition-colors cursor-pointer"
+                >
+                  View Collection
+                </button>
+                <button
+                  type="button"
+                  onclick="goToInquiry('HABI', 'featured-habi', event)"
+                  class="py-3 px-4 rounded-full bg-espresso text-alabaster text-xs sm:text-sm font-semibold hover:bg-cognac transition-colors cursor-pointer"
+                >
+                  Inquire
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Featured 3: YARI del Cuero -->
+          <article class="group flex flex-col bg-alabaster rounded-3xl overflow-hidden border border-borderWarm shadow-sm hover:shadow-xl transition-all duration-300">
+            <div class="relative aspect-[4/3] bg-sand overflow-hidden">
+              <img
+                src="images/yari-shoulder-bag/yari-1-2.webp"
+                data-expected-src="images/yari-shoulder-bag/yari-1-2.webp"
+                data-brand="YARI del Cuero"
+                data-title="Crafted to Carry Stories."
+                alt="YARI del Cuero — Crafted to Carry Stories."
+                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                onerror="handleImageError(this)"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-espresso/75 via-espresso/15 to-transparent pointer-events-none"></div>
+              <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-alabaster/95 backdrop-blur-sm text-[11px] font-semibold uppercase tracking-wider text-espresso">
+                03 • YARI del Cuero
+              </span>
+              <div class="absolute bottom-4 left-5 right-5 pointer-events-none">
+                <p class="font-serif text-2xl sm:text-3xl italic font-medium text-alabaster leading-tight drop-shadow-sm">
+                  “Crafted to Carry Stories.”
+                </p>
+              </div>
+            </div>
+
+            <div class="p-7 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif text-2xl font-semibold text-espresso mb-2">YARI del Cuero</h3>
+                <p class="text-sm text-taupe leading-relaxed mb-6">
+                  Handcrafted leather totes, heritage woven-inlay carryalls, and everyday leather accessories made to age gracefully.
+                </p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onclick="viewBrandInLookbook('yari')"
+                  class="py-3 px-4 rounded-full bg-sand text-espresso text-xs sm:text-sm font-semibold hover:bg-borderWarm transition-colors cursor-pointer"
+                >
+                  View Collection
+                </button>
+                <button
+                  type="button"
+                  onclick="goToInquiry('YARI del Cuero', 'featured-yari', event)"
+                  class="py-3 px-4 rounded-full bg-espresso text-alabaster text-xs sm:text-sm font-semibold hover:bg-cognac transition-colors cursor-pointer"
+                >
+                  Inquire
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. THE THREE BRANDS SECTION (#brands) ==================== -->
+    <section id="brands" class="scroll-mt-24 py-20 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-14">
+          <p class="text-xs font-semibold uppercase tracking-[0.24em] text-cognac mb-3">The Three Brands</p>
+          <h2 class="font-serif text-3xl sm:text-5xl font-medium text-espresso leading-tight">
+            Crafted for Identity, Comfort &amp; Longevity
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Brand Card 1: Creativ -->
+          <div class="bg-sand/65 rounded-3xl overflow-hidden border border-borderWarm flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="relative aspect-[16/10] bg-sand overflow-hidden">
+                <img
+                  src="images/creativ-custom/ethnic-heritage-polo.webp"
+                  data-expected-src="images/creativ-custom/ethnic-heritage-polo.webp"
+                  data-brand="Creativ"
+                  data-title="Creativ Custom Apparel"
+                  alt="Creativ Custom Apparel"
+                  class="w-full h-full object-cover object-top"
+                  onerror="handleImageError(this)"
+                />
+              </div>
+              <div class="p-7">
+                <span class="inline-block text-[11px] font-semibold uppercase tracking-[0.2em] text-cognac mb-2">Custom Studio</span>
+                <h3 class="font-serif text-3xl font-semibold text-espresso mb-2">Creativ</h3>
+                <p class="text-sm text-taupe leading-relaxed mb-5">
+                  Full-service custom apparel production for schools, LGUs, athletic delegations, and corporate organizations.
+                </p>
+                <ul class="space-y-2 text-xs sm:text-sm text-espresso/85 mb-6">
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cognac"></span>Full-Sublimation Polos &amp; Jerseys</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cognac"></span>Corporate &amp; LGU Uniform Sets</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cognac"></span>Custom Group Hoodies &amp; Warmers</li>
+                </ul>
+              </div>
+            </div>
+            <div class="px-7 pb-7">
+              <button
+                type="button"
+                onclick="goToInquiry('Creativ', 'featured-creativ', event)"
+                class="w-full py-3.5 px-5 rounded-full bg-alabaster border border-borderWarm text-espresso text-sm font-semibold hover:bg-espresso hover:text-alabaster hover:border-espresso transition-colors cursor-pointer"
+              >
+                Request Details
+              </button>
+            </div>
+          </div>
+
+          <!-- Brand Card 2: HABI -->
+          <div class="bg-sand/65 rounded-3xl overflow-hidden border border-borderWarm flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="relative aspect-[16/10] bg-sand overflow-hidden">
+                <img
+                  src="images/habi-classics/shirt-2.webp"
+                  data-expected-src="images/habi-classics/shirt-2.webp"
+                  data-brand="HABI"
+                  data-title="HABI Ready-to-Wear"
+                  alt="HABI Ready-to-Wear"
+                  class="w-full h-full object-cover object-center"
+                  onerror="handleImageError(this)"
+                />
+              </div>
+              <div class="p-7">
+                <span class="inline-block text-[11px] font-semibold uppercase tracking-[0.2em] text-cognac mb-2">RTW Essentials</span>
+                <h3 class="font-serif text-3xl font-semibold text-espresso mb-2">HABI</h3>
+                <p class="text-sm text-taupe leading-relaxed mb-5">
+                  Thoughtfully cut ready-to-wear staples built from substantial fabrics for effortless daily rotation.
+                </p>
+                <ul class="space-y-2 text-xs sm:text-sm text-espresso/85 mb-6">
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cognac"></span>Heavyweight Pullover Hoodies</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cognac"></span>Structured Everyday Cotton Tees</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cognac"></span>Earth-Toned &amp; Neutral Colorways</li>
+                </ul>
+              </div>
+            </div>
+            <div class="px-7 pb-7">
+              <button
+                type="button"
+                onclick="goToInquiry('HABI', 'featured-habi', event)"
+                class="w-full py-3.5 px-5 rounded-full bg-alabaster border border-borderWarm text-espresso text-sm font-semibold hover:bg-espresso hover:text-alabaster hover:border-espresso transition-colors cursor-pointer"
+              >
+                Request Details
+              </button>
+            </div>
+          </div>
+
+          <!-- Brand Card 3: YARI del Cuero -->
+          <div class="bg-sand/65 rounded-3xl overflow-hidden border border-borderWarm flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="relative aspect-[16/10] bg-sand overflow-hidden">
+                <img
+                  src="images/yari-shoulder-bag/yari-2.webp"
+                  data-expected-src="images/yari-shoulder-bag/yari-2.webp"
+                  data-brand="YARI del Cuero"
+                  data-title="YARI del Cuero Leather Goods"
+                  alt="YARI del Cuero Leather Goods"
+                  class="w-full h-full object-cover object-center"
+                  onerror="handleImageError(this)"
+                />
+              </div>
+              <div class="p-7">
+                <span class="inline-block text-[11px] font-semibold uppercase tracking-[0.2em] text-cognac mb-2">Leather Craft</span>
+                <h3 class="font-serif text-3xl font-semibold text-espresso mb-2">YARI del Cuero</h3>
+                <p class="text-sm text-taupe leading-relaxed mb-5">
+                  Small-batch leather bags and accessories celebrating Cebuano leatherworking and Filipino woven accents.
+                </p>
+                <ul class="space-y-2 text-xs sm:text-sm text-espresso/85 mb-6">
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cognac"></span>Structured Leather Shoulder Totes</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cognac"></span>Heritage Woven-Inlay Carryalls</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cognac"></span>Handcrafted Wallets &amp; Small Goods</li>
+                </ul>
+              </div>
+            </div>
+            <div class="px-7 pb-7">
+              <button
+                type="button"
+                onclick="goToInquiry('YARI del Cuero', 'featured-yari', event)"
+                class="w-full py-3.5 px-5 rounded-full bg-alabaster border border-borderWarm text-espresso text-sm font-semibold hover:bg-espresso hover:text-alabaster hover:border-espresso transition-colors cursor-pointer"
+              >
+                Request Details
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. INTERACTIVE LOOKBOOK (#lookbook) ==================== -->
+    <section id="lookbook" class="scroll-mt-24 py-20 sm:py-28 bg-sand/45 border-t border-borderWarm/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header & Primary Brand Filter Tabs -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-6">
+          <div class="max-w-xl">
+            <p class="text-xs font-semibold uppercase tracking-[0.24em] text-cognac mb-3">Interactive Lookbook</p>
+            <h2 class="font-serif text-3xl sm:text-5xl font-medium text-espresso leading-tight">
+              Browse All 27 Pieces
+            </h2>
+            <p class="text-sm text-taupe mt-2">
+              Tap any photo to view it larger, or press <strong class="font-medium text-espresso">Inquire</strong> to auto-fill a tailored message for that exact item.
+            </p>
+          </div>
+
+          <!-- Primary Brand Filter Tabs -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter lookbook by brand">
+            <button type="button" data-filter="all" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-espresso text-alabaster transition-all cursor-pointer">
+              All (27)
+            </button>
+            <button type="button" data-filter="creativ" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-alabaster border border-borderWarm text-taupe hover:text-espresso transition-all cursor-pointer">
+              Creativ (18)
+            </button>
+            <button type="button" data-filter="habi" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-alabaster border border-borderWarm text-taupe hover:text-espresso transition-all cursor-pointer">
+              HABI (6)
+            </button>
+            <button type="button" data-filter="yari" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-alabaster border border-borderWarm text-taupe hover:text-espresso transition-all cursor-pointer">
+              YARI del Cuero (3)
+            </button>
+          </div>
+        </div>
+
+        <!-- Creativ Sub-Filter Bar (Visible when Creativ tab is active) -->
+        <div id="creativ-subfilter-bar" class="hidden flex-wrap items-center gap-2 mb-8 pt-3 border-t border-borderWarm/70">
+          <span class="text-xs font-semibold uppercase tracking-[0.18em] text-taupe mr-2">Creativ:</span>
+          <button type="button" data-subfilter="all" class="subfilter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-cognac text-alabaster transition-all cursor-pointer">
+            All Creativ (18)
+          </button>
+          <button type="button" data-subfilter="shirts-polos" class="subfilter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-alabaster border border-borderWarm text-taupe hover:text-espresso transition-all cursor-pointer">
+            Shirts &amp; Polos (13)
+          </button>
+          <button type="button" data-subfilter="hoodies-warmers" class="subfilter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-alabaster border border-borderWarm text-taupe hover:text-espresso transition-all cursor-pointer">
+            Hoodies &amp; Warmers (5)
+          </button>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-6"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. TAILORED INQUIRY SECTION (#inquire) ==================== -->
+    <section id="inquire" class="scroll-mt-24 py-20 sm:py-28 bg-sand/75 border-t border-borderWarm/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-14">
+          <p class="text-xs font-semibold uppercase tracking-[0.24em] text-cognac mb-3">Studio &amp; Inquiries</p>
+          <h2 class="font-serif text-3xl sm:text-5xl font-medium text-espresso leading-tight mb-4">
+            Start a Tailored Inquiry
+          </h2>
+          <p class="text-taupe text-base leading-relaxed">
+            Reach out for custom teamwear quotes from Creativ, ready-to-wear stock from HABI, or handcrafted leather pieces from YARI del Cuero.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <!-- Left Column: Studio Contact Card -->
+          <div class="lg:col-span-5 bg-alabaster rounded-3xl p-8 sm:p-10 border border-borderWarm space-y-7 shadow-sm">
+            <div>
+              <h3 class="font-serif text-2xl font-semibold text-espresso mb-1">Jandje Collective Studio</h3>
+              <p class="text-sm text-taupe">Open daily for consultations, fittings, and pickups.</p>
+            </div>
+
+            <div class="space-y-5">
+              <!-- Location -->
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-2xl bg-sand flex items-center justify-center text-cognac shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs uppercase tracking-wider text-taupe font-medium">Location</p>
+                  <p class="text-base font-semibold text-espresso">Valladolid, Carcar City, Cebu</p>
+                </div>
+              </div>
+
+              <!-- Business Hours -->
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-2xl bg-sand flex items-center justify-center text-cognac shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs uppercase tracking-wider text-taupe font-medium">Hours</p>
+                  <p class="text-base font-semibold text-espresso">Daily, 8:00 AM – 8:00 PM</p>
+                </div>
+              </div>
+
+              <!-- Clickable Phone -->
+              <a href="tel:+639393241628" class="flex items-start gap-4 group">
+                <div class="w-11 h-11 rounded-2xl bg-sand flex items-center justify-center text-cognac shrink-0 group-hover:bg-espresso group-hover:text-alabaster transition-colors">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs uppercase tracking-wider text-taupe font-medium">Phone / SMS</p>
+                  <p class="text-base font-semibold text-espresso group-hover:text-cognac transition-colors">0939 324 1628</p>
+                </div>
+              </a>
+
+              <!-- Clickable Email -->
+              <a href="mailto:jandje.creativ@gmail.com" class="flex items-start gap-4 group">
+                <div class="w-11 h-11 rounded-2xl bg-sand flex items-center justify-center text-cognac shrink-0 group-hover:bg-espresso group-hover:text-alabaster transition-colors">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                  </svg>
+                </div>
+                <div class="break-all">
+                  <p class="text-xs uppercase tracking-wider text-taupe font-medium">Email</p>
+                  <p class="text-base font-semibold text-espresso group-hover:text-cognac transition-colors">jandje.creativ@gmail.com</p>
+                </div>
+              </a>
+
+              <!-- Direct Facebook Page Button -->
+              <div class="pt-3 border-t border-borderWarm/80">
+                <a
+                  href="https://www.facebook.com/share/1JtDPgkNf3/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-sand hover:bg-espresso text-espresso hover:text-alabaster border border-borderWarm transition-all duration-200 group"
+                >
+                  <div class="flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-alabaster text-cognac group-hover:bg-cognac group-hover:text-alabaster flex items-center justify-center shrink-0 transition-colors">
+                      <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M22 12.07C22 6.48 17.52 2 11.93 2 6.35 2 1.87 6.48 1.87 12.07c0 4.99 3.64 9.13 8.4 9.93v-7.03H7.74v-2.9h2.53V9.85c0-2.5 1.49-3.88 3.77-3.88 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.9h-2.34V22c4.76-.8 8.4-4.94 8.4-9.93z"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <p class="text-[11px] uppercase tracking-wider opacity-75 font-medium">Official Facebook Page</p>
+                      <p class="text-sm sm:text-base font-semibold">Visit Our Facebook Page</p>
+                    </div>
+                  </div>
+                  <svg class="w-4 h-4 shrink-0 opacity-70 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Inquiry Form -->
+          <div id="inquiry-form-card" class="lg:col-span-7 bg-alabaster rounded-3xl p-8 sm:p-10 border border-borderWarm shadow-sm transition-all duration-500">
+            <!-- Selected Piece Preview Banner -->
+            <div id="selected-product-banner" class="hidden mb-6 p-4 rounded-2xl bg-sand/90 border border-cognac/30 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-14 h-14 rounded-xl overflow-hidden bg-alabaster border border-borderWarm shrink-0">
+                  <img id="selected-product-thumb" src="" alt="" class="w-full h-full object-cover" onerror="handleImageError(this)" />
+                </div>
+                <div class="min-w-0">
+                  <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-cognac">Selected Piece</p>
+                  <p id="selected-product-brand" class="text-[11px] font-medium text-taupe"></p>
+                  <p id="selected-product-title" class="font-serif text-lg sm:text-xl font-semibold text-espresso truncate"></p>
+                </div>
+              </div>
+              <button
+                type="button"
+                id="clear-selected-product-btn"
+                class="px-3.5 py-2 rounded-full bg-alabaster border border-borderWarm text-xs font-semibold text-taupe hover:text-espresso hover:border-espresso transition-colors shrink-0 cursor-pointer"
+              >
+                Clear
+              </button>
+            </div>
+
+            <form id="inquiry-form" class="space-y-5" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="inq-name" class="block text-xs font-semibold uppercase tracking-wider text-taupe mb-2">Full Name *</label>
+                  <input
+                    type="text"
+                    id="inq-name"
+                    name="name"
+                    required
+                    placeholder="e.g. Juan Dela Cruz"
+                    class="w-full px-4 py-3.5 rounded-xl bg-white border border-borderWarm text-espresso placeholder:text-taupe/50 focus:outline-none focus:border-cognac focus:ring-2 focus:ring-cognac/15 transition-all"
+                  />
+                </div>
+
+                <div>
+                  <label for="inq-contact" class="block text-xs font-semibold uppercase tracking-wider text-taupe mb-2">Contact Number / Email *</label>
+                  <input
+                    type="text"
+                    id="inq-contact"
+                    name="contact"
+                    required
+                    placeholder="e.g. 0917 123 4567 or email"
+                    class="w-full px-4 py-3.5 rounded-xl bg-white border border-borderWarm text-espresso placeholder:text-taupe/50 focus:outline-none focus:border-cognac focus:ring-2 focus:ring-cognac/15 transition-all"
+                  />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="inq-brand" class="block text-xs font-semibold uppercase tracking-wider text-taupe mb-2">Brand</label>
+                  <select
+                    id="inq-brand"
+                    name="brand"
+                    class="w-full px-4 py-3.5 rounded-xl bg-white border border-borderWarm text-espresso focus:outline-none focus:border-cognac focus:ring-2 focus:ring-cognac/15 transition-all"
+                  >
+                    <option value="Creativ">Creativ</option>
+                    <option value="HABI">HABI</option>
+                    <option value="YARI del Cuero">YARI del Cuero</option>
+                    <option value="Multiple / All Brands">Multiple / All Brands</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="inq-subject" class="block text-xs font-semibold uppercase tracking-wider text-taupe mb-2">Item / Inquiry Subject</label>
+                  <input
+                    type="text"
+                    id="inq-subject"
+                    name="subject"
+                    placeholder="e.g. Ethnic Heritage Pattern Polo"
+                    class="w-full px-4 py-3.5 rounded-xl bg-white border border-borderWarm text-espresso placeholder:text-taupe/50 focus:outline-none focus:border-cognac focus:ring-2 focus:ring-cognac/15 transition-all"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="inq-message" class="block text-xs font-semibold uppercase tracking-wider text-taupe mb-2">Message *</label>
+                <textarea
+                  id="inq-message"
+                  name="message"
+                  rows="4"
+                  required
+                  placeholder="Share your preferred sizes, quantity, colorway, or custom design notes..."
+                  class="w-full px-4 py-3.5 rounded-xl bg-white border border-borderWarm text-espresso placeholder:text-taupe/50 focus:outline-none focus:border-cognac focus:ring-2 focus:ring-cognac/15 transition-all resize-y"
+                ></textarea>
+              </div>
+
+              <!-- Inline Validation Message -->
+              <p id="form-error" class="hidden text-sm text-cognac font-medium bg-cognac/10 px-4 py-3 rounded-xl"></p>
+
+              <!-- Action Buttons -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                <button
+                  type="submit"
+                  class="inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-full bg-espresso text-alabaster text-sm font-semibold hover:bg-cognac transition-colors duration-200 shadow-sm cursor-pointer"
+                >
+                  Send via Email
+                </button>
+                <button
+                  type="button"
+                  id="copy-form-btn"
+                  class="inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-full bg-sand text-espresso text-sm font-semibold hover:bg-borderWarm transition-colors duration-200 cursor-pointer"
+                >
+                  Copy Inquiry Message
+                </button>
+                <button
+                  type="button"
+                  id="fb-message-btn"
+                  class="inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-full bg-cognac text-alabaster text-sm font-semibold hover:bg-cognacHover transition-colors duration-200 cursor-pointer"
+                >
+                  <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M22 12.07C22 6.48 17.52 2 11.93 2 6.35 2 1.87 6.48 1.87 12.07c0 4.99 3.64 9.13 8.4 9.93v-7.03H7.74v-2.9h2.53V9.85c0-2.5 1.49-3.88 3.77-3.88 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.9h-2.34V22c4.76-.8 8.4-4.94 8.4-9.93z"/>
+                  </svg>
+                  Message on Facebook
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <section id="inquiry" class="section inquiry-section">
-    <div class="container inquiry-grid">
-      <div class="inquiry-info">
-        <h2>Request a Quote</h2>
-        <p>Add items to your Inquiry Bag or message us directly with your sizes, quantities, and custom design notes.</p>
-        <ul class="contact-list">
-          <li><strong>Phone:</strong> <a href="tel:09393241628">0939 324 1628</a></li>
-          <li><strong>Email:</strong> <a href="mailto:jandje.creativ@gmail.com">jandje.creativ@gmail.com</a></li>
-          <li><strong>Hours:</strong> Mon–Sun, 8:00 AM – 8:00 PM</li>
-          <li><strong>Location:</strong> Valladolid, Carcar City, Cebu</li>
-        </ul>
-        <a
-          id="fbDirectLink"
-          href="https://www.facebook.com/share/1JtDPgkNf3/"
-          target="_blank"
-          rel="noopener"
-          class="btn btn-outline"
-        >
-          Message us on Facebook
-        </a>
+  <!-- ==================== 6. FOOTER ==================== -->
+  <footer class="bg-espresso text-alabaster/80 border-t border-alabaster/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-alabaster/10">
+        <div class="text-center md:text-left">
+          <p class="font-serif text-2xl font-semibold uppercase tracking-[0.14em] text-alabaster">JANDJE COLLECTIVE</p>
+          <p class="text-[11px] uppercase tracking-[0.22em] text-alabaster/60 mt-0.5">CREATIV • HABI • YARI DEL CUERO</p>
+          <p class="text-xs text-alabaster/60 mt-2">Valladolid, Carcar City, Cebu • Daily, 8:00 AM – 8:00 PM</p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2 text-xs text-alabaster/85">
+          <a href="#featured" class="px-3.5 py-1.5 rounded-full bg-alabaster/10 hover:bg-alabaster/20 transition-colors">Featured</a>
+          <a href="#brands" class="px-3.5 py-1.5 rounded-full bg-alabaster/10 hover:bg-alabaster/20 transition-colors">Brands</a>
+          <a href="#lookbook" class="px-3.5 py-1.5 rounded-full bg-alabaster/10 hover:bg-alabaster/20 transition-colors">Lookbook</a>
+          <a
+            href="https://www.facebook.com/share/1JtDPgkNf3/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cognac text-alabaster hover:bg-cognacHover transition-colors"
+          >
+            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22 12.07C22 6.48 17.52 2 11.93 2 6.35 2 1.87 6.48 1.87 12.07c0 4.99 3.64 9.13 8.4 9.93v-7.03H7.74v-2.9h2.53V9.85c0-2.5 1.49-3.88 3.77-3.88 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.9h-2.34V22c4.76-.8 8.4-4.94 8.4-9.93z"/>
+            </svg>
+            Facebook Page
+          </a>
+        </div>
       </div>
 
-      <form id="inquiryForm" class="inquiry-form">
-        <label>
-          Full Name
-          <input type="text" id="custName" required placeholder="Juan Dela Cruz" />
-        </label>
-        <label>
-          Phone or Email
-          <input type="text" id="custContact" required placeholder="09XX XXX XXXX or email" />
-        </label>
-        <label>
-          Selected Items
-          <textarea id="selectedItemsField" rows="3" placeholder="Add items from the catalog or type them here"></textarea>
-        </label>
-        <label>
-          Notes (Sizes, Quantities, Colors)
-          <textarea id="custNotes" rows="3" placeholder="e.g., 20 pcs Dri-Fit polos (M–XL), logo on left chest"></textarea>
-        </label>
-        <button type="submit" class="btn btn-primary full-width">Submit Inquiry</button>
-        <p id="formStatus" class="form-status" role="status"></p>
-      </form>
-    </div>
-  </section>
-
-  <!-- Slide-out Inquiry Bag -->
-  <aside id="bagDrawer" class="bag-drawer" aria-hidden="true">
-    <div class="bag-header">
-      <h3>Inquiry Bag</h3>
-      <button id="closeBag" class="icon-btn" aria-label="Close Bag">&times;</button>
-    </div>
-    <div id="bagItems" class="bag-items"></div>
-    <div class="bag-footer">
-      <button id="proceedInquiry" class="btn btn-primary full-width">Send Bag to Inquiry Form</button>
-    </div>
-  </aside>
-  <div id="bagBackdrop" class="bag-backdrop"></div>
-
-  <footer class="site-footer">
-    <div class="container">
-      <p>&copy; <span id="year"></span> Jandje Co. All rights reserved.</p>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-alabaster/55">
+        <p>&copy; <span id="current-year"></span> JANDJE COLLECTIVE. All rights reserved.</p>
+        <p>
+          <a href="tel:+639393241628" class="hover:text-alabaster transition-colors">0939 324 1628</a>
+          &nbsp;•&nbsp;
+          <a href="mailto:jandje.creativ@gmail.com" class="hover:text-alabaster transition-colors">jandje.creativ@gmail.com</a>
+        </p>
+      </div>
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <!-- ==================== LIGHTBOX MODAL ==================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso/85 backdrop-blur-sm p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="relative w-full max-w-3xl bg-alabaster rounded-3xl overflow-hidden shadow-2xl border border-borderWarm">
+      <button id="lightbox-close" type="button" aria-label="Close preview" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-alabaster/90 text-espresso hover:bg-espresso hover:text-alabaster flex items-center justify-center shadow-md transition-colors cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div id="lightbox-img-wrap" class="bg-sand flex items-center justify-center min-h-[260px] max-h-[60vh] overflow-hidden p-2">
+        <img id="lightbox-img" src="" alt="" class="w-full h-full max-h-[56vh] object-contain rounded-xl" onerror="handleImageError(this)" />
+      </div>
+
+      <div class="p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-alabaster">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span id="lightbox-brand" class="text-xs font-semibold uppercase tracking-[0.2em] text-cognac"></span>
+            <span class="text-taupe/50">•</span>
+            <span id="lightbox-subcategory" class="text-xs text-taupe"></span>
+          </div>
+          <h3 id="lightbox-title" class="font-serif text-2xl sm:text-3xl font-semibold text-espresso leading-tight"></h3>
+          <p id="lightbox-desc" class="text-sm text-taupe mt-1"></p>
+        </div>
+        <button id="lightbox-inquire-btn" type="button" class="px-6 py-3.5 rounded-full bg-cognac text-alabaster text-sm font-semibold hover:bg-cognacHover transition-colors shrink-0 cursor-pointer">
+          Inquire About This Piece
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-5 py-3 rounded-full bg-espresso text-alabaster text-sm font-medium shadow-xl border border-alabaster/15 max-w-[92vw] text-center">
+    <span class="w-2 h-2 rounded-full bg-cognac shrink-0"></span>
+    <span id="toast-text">Copied to clipboard!</span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    const FB_PAGE_URL = 'https://www.facebook.com/share/1JtDPgkNf3/';
+    const FALLBACK_EXTENSIONS = ['.webp', '.png', '.jpg', '.jpeg', '.PNG', '.WEBP'];
+
+    // Dynamic copyright year
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // -------------------- Smart Image Fallback with Extension Retry --------------------
+    function handleImageError(img) {
+      if (!img) return;
+      const expectedSrc = img.dataset.expectedSrc || img.getAttribute('src') || '';
+      const lastDot = expectedSrc.lastIndexOf('.');
+      const basePath = lastDot !== -1 ? expectedSrc.slice(0, lastDot) : expectedSrc;
+      const originalExt = lastDot !== -1 ? expectedSrc.slice(lastDot) : '';
+
+      // Track attempted extensions in dataset
+      const tried = img.dataset.triedExts ? img.dataset.triedExts.split(',') : [originalExt];
+
+      // Find next untried extension
+      const nextExt = FALLBACK_EXTENSIONS.find((ext) => !tried.includes(ext));
+      if (nextExt) {
+        tried.push(nextExt);
+        img.dataset.triedExts = tried.join(',');
+        img.src = basePath + nextExt;
+        return;
+      }
+
+      // All extensions failed: reveal warm sand placeholder with exact expected file path
+      img.onerror = null;
+      img.classList.add('hidden');
+
+      const parent = img.parentElement;
+      if (!parent) return;
+
+      // Remove any previous fallback node
+      const oldFallback = parent.querySelector('.smart-img-fallback');
+      if (oldFallback) oldFallback.remove();
+
+      const brandLabel = img.dataset.brand || 'Jandje Collective';
+      const titleLabel = img.dataset.title || img.alt || 'Image Preview';
+
+      const fallback = document.createElement('div');
+      fallback.className = 'smart-img-fallback w-full h-full min-h-[180px] flex flex-col items-center justify-center p-6 text-center bg-sand text-espresso';
+      fallback.innerHTML = `
+        <span class="text-[10px] font-semibold uppercase tracking-[0.22em] text-cognac mb-1.5">${brandLabel}</span>
+        <span class="font-serif text-xl sm:text-2xl font-medium text-espresso leading-snug">${titleLabel}</span>
+        <span class="text-[11px] text-taupe/80 mt-2.5 break-all font-mono">Expected: ${expectedSrc}</span>
+      `;
+      parent.appendChild(fallback);
+    }
+
+    // Helper to reset an <img> element before reusing it (e.g., in lightbox or selected banner)
+    function resetReusableImg(img, src, brand, title) {
+      const parent = img.parentElement;
+      if (parent) {
+        const oldFallback = parent.querySelector('.smart-img-fallback');
+        if (oldFallback) oldFallback.remove();
+      }
+      img.classList.remove('hidden');
+      delete img.dataset.triedExts;
+      img.dataset.expectedSrc = src;
+      img.dataset.brand = brand;
+      img.dataset.title = title;
+      img.onerror = function () {
+        handleImageError(this);
+      };
+      img.src = src;
+      img.alt = title;
+    }
+
+    // -------------------- Mobile Menu Toggle --------------------
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIconOpen = document.getElementById('menu-icon-open');
+    const menuIconClose = document.getElementById('menu-icon-close');
+
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+      menuIconOpen.classList.remove('hidden');
+      menuIconClose.classList.add('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', !isHidden);
+      menuIconOpen.classList.toggle('hidden', isHidden);
+      menuIconClose.classList.toggle('hidden', !isHidden);
+      mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    // -------------------- Toast Notification Helper --------------------
+    const toastEl = document.getElementById('toast');
+    const toastText = document.getElementById('toast-text');
+    let toastTimer = null;
+
+    function showToast(message) {
+      toastText.textContent = message;
+      toastEl.classList.remove('hidden');
+      toastEl.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.add('hidden');
+        toastEl.classList.remove('flex');
+      }, 3200);
+    }
+
+    // -------------------- Clipboard Helper (execCommand for iframe/static reliability) --------------------
+    function copyTextToClipboard(text) {
+      try {
+        const tempTextarea = document.createElement('textarea');
+        tempTextarea.value = text;
+        tempTextarea.setAttribute('readonly', '');
+        tempTextarea.style.position = 'fixed';
+        tempTextarea.style.opacity = '0';
+        document.body.appendChild(tempTextarea);
+        tempTextarea.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(tempTextarea);
+        return ok;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    // -------------------- Featured Collection Records --------------------
+    const featuredCollections = [
+      {
+        id: 'featured-creativ',
+        brand: 'Creativ',
+        brandKey: 'creativ',
+        subcategory: 'Custom Collection',
+        title: 'Creativ — Custom Apparel & Teamwear',
+        image: 'images/creativ-custom/creativ-4.jpeg',
+        description: 'Custom sublimation polos, uniforms, jerseys, and group hoodies tailored to your team.',
+        inquiryPrompt:
+          "Hi Creativ! I'd like to inquire about custom apparel & teamwear (minimum order quantity, fabric options, customization, sizing, and turnaround time).",
+      },
+      {
+        id: 'featured-habi',
+        brand: 'HABI',
+        brandKey: 'habi',
+        subcategory: 'RTW Collection',
+        title: 'HABI — Everyday Ready-to-Wear',
+        image: 'images/habi-classics/hoodie-1.webp',
+        description: 'Heavyweight hoodies and structured cotton tees woven for everyday comfort.',
+        inquiryPrompt:
+          "Hi HABI! I'd like to inquire about your Ready-to-Wear collection (available sizes, colorways in stock, fabric weight, and pricing).",
+      },
+      {
+        id: 'featured-yari',
+        brand: 'YARI del Cuero',
+        brandKey: 'yari',
+        subcategory: 'Leather Collection',
+        title: 'YARI del Cuero — Handcrafted Leather Goods',
+        image: 'images/yari-shoulder-bag/yari-1-2.webp',
+        description: 'Handcrafted leather bags, woven-inlay totes, and everyday leather accessories.',
+        inquiryPrompt:
+          "Hi YARI del Cuero! I'd like to inquire about your handcrafted leather bags and woven totes (dimensions, leather & woven finish options, pricing, and availability).",
+      },
+    ];
+
+    // -------------------- Exact 27-Piece Catalog --------------------
+    // ORDER: Creativ Shirts & Polos (1–13) -> Creativ Hoodies & Warmers (14–18) -> HABI (19–24) -> YARI del Cuero (25–27)
+    const products = [
+      // ==================== CREATIV — SHIRTS & POLOS (13) ====================
+      {
+        id: 'creativ-4',
+        brand: 'Creativ',
+        brandKey: 'creativ',
+        subKey: 'shirts-polos',
+        subcategory: 'Shirts & Polos',
+        wide: true,
+        title: 'You Design. We Create.',
+        image: 'images/creativ-custom/creativ-4.jpeg',
+        description: 'End-to-end custom design and tailoring for teams, schools, LGUs, and corporate organizations.',
+        inquiryPrompt:
+          "Hi Creativ! I'd like to inquire about custom teamwear production (MOQ, fabric options, custom logo placement, and turnaround time).",
+      },
+      {
+        id: 'aloguinsan-prov-meet-2024',
+        brand: 'Creativ',
+        brandKey: 'creativ',
+        subKey: 'shirts-polos',
+        subcategory: 'Shirts & Polos',
+        title: 'Aloguinsan Prov Meet 2024 Polo',
+        image: 'images/creativ-custom/aloguinsan-prov-meet-2024.webp',
+        description: 'Vibrant custom athletic event polo crafted for provincial meet delegations.',
+        inquiryPrompt:
+          "Hi Creativ! I'd like to inquire about custom athletic event polos like the Aloguinsan Prov Meet 2024 Polo (MOQ, fabric options, and pricing).",
+      },
+      {
+        id: 'barili-uniform-1',
+        brand: 'Creativ',
+        brandKey: 'creativ',
+        subKey: 'shirts-polos',
+        subcategory: 'Shirts & Polos',
+        title: 'Barili Olive Uniform Polo',
+        image: 'images/creativ-custom/barili-uniform-1.webp',
+        description: 'Crisp olive corporate and LGU uniform polo with custom emblem placement.',
+        inquiryPrompt:
+          "Hi Creativ! I'm interested in custom LGU/corporate uniform polos like the Barili Olive Uniform Polo. Could you share MOQ, fabric options, and bulk pricing?",
+      },
+      {
+        id: 'barili-uniform-2',
+        brand: 'Creativ',
+        brandKey: 'creativ',
+        subKey: 'shirts-polos',
+        subcategory: 'Shirts & Polos',
+        title: 'Barili Navy Wave Uniform Polo',
+        image: 'images/creativ-custom/barili-uniform-2.webp',
+        description: 'Dynamic navy wave sublimation uniform polo designed for modern organizations.',
+        inquiryPrompt:
+          "Hi Creativ! I'd like to inquire about custom sublimation uniforms like the Barili Navy Wave Uniform Polo (MOQ, customization, and rates).",
+      },
+      {
+        id: 'barili-uniform-4',
+        brand: 'Creativ',
+        brandKey: 'creativ',
+        subKey: 'shirts-polos',
+        subcategory: 'Shirts & Polos',
+        title: 'Barili Gold & Blue Uniform Polo',
+        image: 'images/creativ-custom/barili-uniform-4.webp',
+        description: 'Bright tricolor gold, blue, and white event polo built for all-day comfort.',
+        inquiryPrompt:
+          "Hi Creativ! I'm interested in custom tricolor event polos like the Barili Gold & Blue Uniform Polo. Could you share fabric choices, MOQ, and pricing?",
+      },
+      {
+        id: 'ethnic-heritage-polo',
+        brand: 'Creativ',
+        brandKey: 'creativ',
+        subKey: 'shirts-polos',
+        subcategory: 'Shirts & Polos',
+        title: 'Ethnic Heritage Pattern Polo',
+        image: 'images/creativ-custom/ethnic-heritage-polo.webp',
+        description: 'Cultural heritage-inspired custom polo shirt crafted with refined traditional motifs.',
+        inquiryPrompt:
+          "Hi Creativ! I'd like to inquire about ordering the Ethnic Heritage Pattern Polo (MOQ, fabric options, customization, and pricing).",
+      },
+      {
+        id: 'geometric-performance-blue',
+        brand: 'Creativ',
+        brandKey: 'creativ',
+        subKey: 'shirts-polos',
+        subcategory: 'Shirts & Polos',
+        title: 'Geometric Performance Polo — Blue',
+        image: 'images/creativ-custom/geometric-performance-blue.webp',
+        description: 'Breathable polygon-patterned performance polo in cool ocean blue.',
+        inquiryPrompt:
+          "Hi Creativ! I'd like to inquire about the Geometric Performance Polo — Blue for our team (MOQ, fabric, and custom logo options).",
+      },
+      {
+        id: 'geometric-performance-green',
+        brand: 'Creativ',
+        brandKey: 'creativ',
+        subKey: 'shirts-polos',
+        subcategory: 'Shirts & Polos',
+        title: 'Geometric Performance Polo — Green',
+        image: 'images/creativ-custom/geometric-performance-green.webp',
+        description: 'Athletic polygon-patterned performance polo in fresh emerald green.',
+        inquiryPrompt:
+          "Hi Creativ! I'd like to inquire about the Geometric Performance Polo — Green (MOQ, fabric options, sizing, and bulk rates).",
+      },
+      {
+        id: 'pinamungajan-prov-meet-polo',
+        brand: 'Creativ',
+        brandKey: 'creativ',
+        subKey: 'shirts-polos',
+        subcategory: 'Shirts & Polos',
+        title: 'Pinamungajan Prov Meet Polo',
+        image: 'images/creativ-custom/pinamungajan-prov-meet-polo.webp',
+        description: 'Sleek delegation polo shirt tailored for official events and team representation.',
+        inquiryPrompt:
+          "Hi Creativ! I'm interested in custom delegation polos like the Pinamungajan Prov Meet Polo. What are your MOQ, fabric options, and rates?",
+      },
+      {
+        id: 'pinamungajan-sepak-takraw',
+        brand: 'Creativ',
+        brandKey: 'creativ',
+        subKey: 'shirts-polos',
+        subcategory: 'Shirts & Polos',
+        title: 'Pinamungajan Sepak Takraw Jersey',
+        image: 'images/creativ-custom/pinamungajan-sepak-takraw.webp',
+        description: 'Lightweight full-sublimation sports jersey engineered for competitive court play.',
+        inquiryPrompt:
+          "Hi Creativ! I'd like to inquire about custom sublimation jerseys like the Pinamungajan Sepak Takraw Jersey (MOQ, fabric, and team rates).",
+      },
+      {
+        id: 'creativ-1',
+        brand: 'Creativ',
+        brandKey: 'creativ',
+        subKey: 'shirts-polos',
+        subcategory: 'Shirts & Polos',
+        title: 'Custom Teamwear Duo Flat-Lay',
+        image: 'images/creativ-custom/creativ-1.webp',
+        description: 'Bold geometric crew-neck sublimation shirts customized with your team crest.',
+        inquiryPrompt:
+          "Hi Creativ! I'm interested in custom sublimation crew-neck team shirts like the Custom Teamwear Duo Flat-Lay (MOQ, fabric, and pricing).",
+      },
+      {
+        id: 'creativ-2',
+        brand: 'Creativ',
+        brandKey: 'creativ',
+        subKey: 'shirts-polos',
+        subcategory: 'Shirts & Polos',
+        title: 'Emerald & White Custom Team Set',
+        image: 'images/creativ-custom/creativ-2.webp',
+        description: 'Clean front-and-back emerald and white team set for schools and organizations.',
+        inquiryPrompt:
+          "Hi Creativ! I'd like to inquire about custom team shirts similar to the Emerald & White Custom Team Set (MOQ, fabric, and lead time).",
+      },
+      {
+        id: 'creativ-3',
+        brand: 'Creativ',
+        brandKey: 'creativ',
+        subKey: 'shirts-polos',
+        subcategory: 'Shirts & Polos',
+        title: 'Tricolor Navy & Crimson Team Set',
+        image: 'images/creativ-custom/creativ-3.webp',
+        description: 'Structured tricolor navy, crimson, and slate teamwear tailored for active groups.',
+        inquiryPrompt:
+          "Hi Creativ! I'm interested in ordering custom team shirts like the Tricolor Navy & Crimson Team Set (MOQ, fabric options, and pricing).",
+      },
+
+      // ==================== CREATIV — HOODIES & WARMERS (5) ====================
+      {
+        id: 'core-society',
+        brand: 'Creativ',
+        brandKey: 'creativ',
+        subKey: 'hoodies-warmers',
+        subcategory: 'Hoodies & Warmers',
+        title: 'CORE Society Custom Hoodie',
+        image: 'images/creativ-custom/core-society.png',
+        description: 'Crisp custom pullover hoodie featuring bold chest typography for student and org groups.',
+        inquiryPrompt:
+          "Hi Creativ! I'd like to inquire about custom pullover hoodies like the CORE Society Custom Hoodie (MOQ, fabric GSM, print options, and pricing).",
+      },
+      {
+        id: 'dchosen-fam',
+        brand: 'Creativ',
+        brandKey: 'creativ',
+        subKey: 'hoodies-warmers',
+        subcategory: 'Hoodies & Warmers',
+        title: "D'Chosen Fam Colorblock Hoodie",
+        image: 'images/creativ-custom/dchosen-fam.png',
+        description: 'Cut-and-sew blue and white colorblock hoodie customized for families and organizations.',
+        inquiryPrompt:
+          "Hi Creativ! I'm interested in custom colorblock hoodies like the D'Chosen Fam Colorblock Hoodie (MOQ, fabric options, and turnaround time).",
+      },
+      {
+        id: 'pinamungajan-warmer',
+        brand: 'Creativ',
+        brandKey: 'creativ',
+        subKey: 'hoodies-warmers',
+        subcategory: 'Hoodies & Warmers',
+        title: 'Pinamungajan Athletic Warmer Jacket',
+        image: 'images/creativ-custom/pinamungajan-warmer.png',
+        description: 'Sleek athletic zip-up warmer jacket built for delegations and sports teams.',
+        inquiryPrompt:
+          "Hi Creativ! I'd like to inquire about custom athletic warmer jackets like the Pinamungajan Athletic Warmer Jacket (MOQ, fabric, sizing, and rates).",
+      },
+      {
+        id: 'string-drum-bugle',
+        brand: 'Creativ',
+        brandKey: 'creativ',
+        subKey: 'hoodies-warmers',
+        subcategory: 'Hoodies & Warmers',
+        title: 'String Drum & Bugle Corps Hoodie',
+        image: 'images/creativ-custom/string-drum-bugle.png',
+        description: 'Vibrant gold and maroon custom pullover crafted for marching bands and organizations.',
+        inquiryPrompt:
+          "Hi Creativ! I'd like to inquire about custom band/org hoodies like the String Drum & Bugle Corps Hoodie (MOQ, fabric options, and bulk pricing).",
+      },
+      {
+        id: 'string-graffiti',
+        brand: 'Creativ',
+        brandKey: 'creativ',
+        subKey: 'hoodies-warmers',
+        subcategory: 'Hoodies & Warmers',
+        title: 'String Graffiti Custom Hoodie',
+        image: 'images/creativ-custom/string-graffiti.png',
+        description: 'Two-tone streetwear-inspired custom hoodie with expressive graphic chest print.',
+        inquiryPrompt:
+          "Hi Creativ! I'm interested in custom two-tone graphic hoodies like the String Graffiti Custom Hoodie (MOQ, print options, and pricing).",
+      },
+
+      // ==================== HABI — READY-TO-WEAR (6) ====================
+      {
+        id: 'habi-hoodie-1',
+        brand: 'HABI',
+        brandKey: 'habi',
+        subKey: 'rtw-hoodies',
+        subcategory: 'Ready-to-Wear',
+        title: 'HABI Heritage Cream Hoodie',
+        image: 'images/habi-classics/hoodie-1.webp',
+        description: 'Heavyweight heritage cream pullover hoodie featuring the signature HABI weave graphic.',
+        inquiryPrompt:
+          "Hi HABI! I'd like to inquire about the HABI Heritage Cream Hoodie (available sizes, current stock, fabric weight, and price).",
+      },
+      {
+        id: 'habi-hoodie-2',
+        brand: 'HABI',
+        brandKey: 'habi',
+        subKey: 'rtw-hoodies',
+        subcategory: 'Ready-to-Wear',
+        title: 'HABI Earth Olive Hoodie',
+        image: 'images/habi-classics/hoodie-2.webp',
+        description: 'Relaxed heavyweight earth olive hoodie accented with a minimal HABI chest emblem.',
+        inquiryPrompt:
+          "Hi HABI! I'm interested in the HABI Earth Olive Hoodie. Could you share available sizes, stock, and pricing?",
+      },
+      {
+        id: 'habi-hoodie-3',
+        brand: 'HABI',
+        brandKey: 'habi',
+        subKey: 'rtw-hoodies',
+        subcategory: 'Ready-to-Wear',
+        title: 'HABI Midnight Black Hoodie',
+        image: 'images/habi-classics/hoodie-3.webp',
+        description: 'Everyday midnight black pullover crafted for structured comfort and clean layering.',
+        inquiryPrompt:
+          "Hi HABI! I'd like to inquire about the HABI Midnight Black Hoodie (available sizes, stock, and price).",
+      },
+      {
+        id: 'habi-shirt-1',
+        brand: 'HABI',
+        brandKey: 'habi',
+        subKey: 'rtw-tees',
+        subcategory: 'Ready-to-Wear',
+        title: 'HABI Essential Black Tee',
+        image: 'images/habi-classics/shirt-1.webp',
+        description: 'Structured jet black cotton tee finished with the minimalist HABI chest wordmark.',
+        inquiryPrompt:
+          "Hi HABI! I'm interested in the HABI Essential Black Tee. What sizes are currently in stock and how much is it?",
+      },
+      {
+        id: 'habi-shirt-2',
+        brand: 'HABI',
+        brandKey: 'habi',
+        subKey: 'rtw-tees',
+        subcategory: 'Ready-to-Wear',
+        title: 'HABI Graphic Cream Tee',
+        image: 'images/habi-classics/shirt-2.webp',
+        description: 'Warm cream everyday tee highlighted by an editorial monochrome back print.',
+        inquiryPrompt:
+          "Hi HABI! I'd like to inquire about the HABI Graphic Cream Tee (available sizes, stock, and price).",
+      },
+      {
+        id: 'habi-shirt-3',
+        brand: 'HABI',
+        brandKey: 'habi',
+        subKey: 'rtw-tees',
+        subcategory: 'Ready-to-Wear',
+        title: 'HABI Earth Olive Tee',
+        image: 'images/habi-classics/shirt-3.webp',
+        description: 'Moss olive ready-to-wear tee cut for a relaxed drape and daily versatility.',
+        inquiryPrompt:
+          "Hi HABI! I'm interested in the HABI Earth Olive Tee. Could you share available sizes, stock, and pricing?",
+      },
+
+      // ==================== YARI DEL CUERO — LEATHER GOODS (3) ====================
+      {
+        id: 'yari-1',
+        brand: 'YARI del Cuero',
+        brandKey: 'yari',
+        subKey: 'leather-bags',
+        subcategory: 'Leather Goods',
+        title: 'YARI Blush Leather Tote',
+        image: 'images/yari-shoulder-bag/yari-1.webp',
+        description: 'Handcrafted structured blush leather shoulder tote finished with a matching tassel.',
+        inquiryPrompt:
+          "Hi YARI del Cuero! I'd like to inquire about the YARI Blush Leather Tote (dimensions, leather finish, price, and availability).",
+      },
+      {
+        id: 'yari-1-2',
+        brand: 'YARI del Cuero',
+        brandKey: 'yari',
+        subKey: 'leather-bags',
+        subcategory: 'Leather Goods',
+        title: 'YARI Signature Tote Duo',
+        image: 'images/yari-shoulder-bag/yari-1-2.webp',
+        description: 'Our signature structured shoulder totes pairing soft blush leather with heritage woven tan.',
+        inquiryPrompt:
+          "Hi YARI del Cuero! I'm interested in the YARI Signature Tote Duo. Could you share dimensions, leather & woven finish details, and pricing?",
+      },
+      {
+        id: 'yari-2',
+        brand: 'YARI del Cuero',
+        brandKey: 'yari',
+        subKey: 'leather-bags',
+        subcategory: 'Leather Goods',
+        title: 'YARI Woven Accent Saddle Tote',
+        image: 'images/yari-shoulder-bag/yari-2.webp',
+        description: 'Saddle tan handcrafted leather tote accented with vibrant Filipino woven heritage bands.',
+        inquiryPrompt:
+          "Hi YARI del Cuero! I'd like to inquire about the YARI Woven Accent Saddle Tote (dimensions, leather & woven finish, price, and lead time).",
+      },
+    ];
+
+    // Lookup map for all items (featured collections + 27 catalog pieces)
+    const catalogById = {};
+    [...featuredCollections, ...products].forEach((item) => {
+      catalogById[item.id] = item;
+    });
+
+    // -------------------- Lookbook Rendering & Filtering --------------------
+    const productGrid = document.getElementById('product-grid');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const creativSubfilterBar = document.getElementById('creativ-subfilter-bar');
+    const subfilterBtns = document.querySelectorAll('.subfilter-btn');
+
+    let activeBrandFilter = 'all';
+    let activeCreativSubfilter = 'all';
+
+    function updateFilterUI() {
+      filterBtns.forEach((btn) => {
+        const isActive = btn.getAttribute('data-filter') === activeBrandFilter;
+        btn.classList.toggle('bg-espresso', isActive);
+        btn.classList.toggle('text-alabaster', isActive);
+        btn.classList.toggle('bg-alabaster', !isActive);
+        btn.classList.toggle('border', !isActive);
+        btn.classList.toggle('border-borderWarm', !isActive);
+        btn.classList.toggle('text-taupe', !isActive);
+      });
+
+      if (activeBrandFilter === 'creativ') {
+        creativSubfilterBar.classList.remove('hidden');
+        creativSubfilterBar.classList.add('flex');
+      } else {
+        creativSubfilterBar.classList.add('hidden');
+        creativSubfilterBar.classList.remove('flex');
+      }
+
+      subfilterBtns.forEach((btn) => {
+        const isActive = btn.getAttribute('data-subfilter') === activeCreativSubfilter;
+        btn.classList.toggle('bg-cognac', isActive);
+        btn.classList.toggle('text-alabaster', isActive);
+        btn.classList.toggle('bg-alabaster', !isActive);
+        btn.classList.toggle('border', !isActive);
+        btn.classList.toggle('border-borderWarm', !isActive);
+        btn.classList.toggle('text-taupe', !isActive);
+      });
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function renderProducts() {
+      let filtered = products;
+      if (activeBrandFilter !== 'all') {
+        filtered = products.filter((p) => p.brandKey === activeBrandFilter);
+      }
+      if (activeBrandFilter === 'creativ' && activeCreativSubfilter !== 'all') {
+        filtered = filtered.filter((p) => p.subKey === activeCreativSubfilter);
+      }
+
+      productGrid.innerHTML = filtered
+        .map((item) => {
+          const isWide = Boolean(item.wide);
+          const spanClass = isWide ? 'md:col-span-2' : '';
+          const aspectClass = isWide ? 'aspect-[16/9]' : 'aspect-[4/4]';
+
+          return `
+            <article class="${spanClass} group flex flex-col bg-alabaster rounded-3xl overflow-hidden border border-borderWarm shadow-sm hover:shadow-xl transition-all duration-300">
+              <div
+                class="relative ${aspectClass} bg-sand overflow-hidden cursor-zoom-in"
+                onclick="openLightbox('${item.id}')"
+              >
+                <img
+                  src="${item.image}"
+                  data-expected-src="${item.image}"
+                  data-brand="${escapeAttr(item.brand)}"
+                  data-title="${escapeAttr(item.title)}"
+                  alt="${escapeAttr(item.title)}"
+                  loading="lazy"
+                  class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                  onerror="handleImageError(this)"
+                />
+                <div class="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+                  <span class="px-3 py-1 rounded-full bg-alabaster/95 backdrop-blur-sm text-[11px] font-semibold uppercase tracking-wider text-espresso shadow-sm">
+                    ${item.brand}
+                  </span>
+                  <span class="px-3 py-1 rounded-full bg-espresso/80 backdrop-blur-sm text-[10px] font-semibold uppercase tracking-wider text-alabaster shadow-sm">
+                    ${item.subcategory}
+                  </span>
+                </div>
+                <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-espresso/75 text-alabaster text-[10px] uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                  View Larger
+                </span>
+              </div>
+
+              <div class="p-6 flex-1 flex flex-col justify-between">
+                <div class="mb-5">
+                  <p class="text-[11px] uppercase tracking-wider text-cognac font-semibold mb-1">${item.subcategory}</p>
+                  <h3 class="font-serif text-2xl font-semibold text-espresso leading-snug mb-2">
+                    ${item.title}
+                  </h3>
+                  <p class="text-xs sm:text-sm text-taupe leading-relaxed">${item.description}</p>
+                </div>
+                <button
+                  type="button"
+                  onclick="goToInquiry('${escapeAttr(item.brand)}', '${item.id}', event)"
+                  class="w-full py-3 px-5 rounded-full bg-sand text-espresso text-sm font-semibold hover:bg-espresso hover:text-alabaster transition-colors cursor-pointer"
+                >
+                  Inquire
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeBrandFilter = btn.getAttribute('data-filter');
+        activeCreativSubfilter = 'all';
+        updateFilterUI();
+        renderProducts();
+      });
+    });
+
+    subfilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCreativSubfilter = btn.getAttribute('data-subfilter');
+        updateFilterUI();
+        renderProducts();
+      });
+    });
+
+    function viewBrandInLookbook(brandKey) {
+      activeBrandFilter = brandKey;
+      activeCreativSubfilter = 'all';
+      updateFilterUI();
+      renderProducts();
+      const lookbookEl = document.getElementById('lookbook');
+      if (lookbookEl) {
+        lookbookEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // Initial render
+    updateFilterUI();
+    renderProducts();
+
+    // -------------------- Lightbox Modal Logic --------------------
+    const lightboxModal = document.getElementById('lightbox-modal');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxBrand = document.getElementById('lightbox-brand');
+    const lightboxSubcategory = document.getElementById('lightbox-subcategory');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxDesc = document.getElementById('lightbox-desc');
+    const lightboxClose = document.getElementById('lightbox-close');
+    const lightboxInquireBtn = document.getElementById('lightbox-inquire-btn');
+
+    let activeLightboxItem = null;
+
+    function openLightbox(itemId) {
+      const item = catalogById[itemId];
+      if (!item) return;
+
+      activeLightboxItem = item;
+      resetReusableImg(lightboxImg, item.image, item.brand, item.title);
+      lightboxBrand.textContent = item.brand;
+      lightboxSubcategory.textContent = item.subcategory;
+      lightboxTitle.textContent = item.title;
+      lightboxDesc.textContent = item.description;
+
+      lightboxModal.classList.remove('hidden');
+      lightboxModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightboxModal.classList.add('hidden');
+      lightboxModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !lightboxModal.classList.contains('hidden')) {
+        closeLightbox();
+      }
+    });
+
+    lightboxInquireBtn.addEventListener('click', (e) => {
+      if (activeLightboxItem) {
+        goToInquiry(activeLightboxItem.brand, activeLightboxItem.id, e);
+      }
+    });
+
+    // -------------------- Tailored Inquiry Flow --------------------
+    const inquiryForm = document.getElementById('inquiry-form');
+    const inquiryFormCard = document.getElementById('inquiry-form-card');
+    const selectedBanner = document.getElementById('selected-product-banner');
+    const selectedThumb = document.getElementById('selected-product-thumb');
+    const selectedBrandEl = document.getElementById('selected-product-brand');
+    const selectedTitleEl = document.getElementById('selected-product-title');
+    const clearSelectedBtn = document.getElementById('clear-selected-product-btn');
+
+    const inqName = document.getElementById('inq-name');
+    const inqContact = document.getElementById('inq-contact');
+    const inqBrand = document.getElementById('inq-brand');
+    const inqSubject = document.getElementById('inq-subject');
+    const inqMessage = document.getElementById('inq-message');
+    const formError = document.getElementById('form-error');
+    const copyFormBtn = document.getElementById('copy-form-btn');
+    const fbMessageBtn = document.getElementById('fb-message-btn');
+
+    let highlightTimer = null;
+
+    function goToInquiry(brand, itemId, event) {
+      if (event && typeof event.stopPropagation === 'function') {
+        event.stopPropagation();
+      }
+
+      // Close lightbox or mobile menu if open
+      if (!lightboxModal.classList.contains('hidden')) {
+        closeLightbox();
+      }
+      closeMobileMenu();
+      formError.classList.add('hidden');
+
+      const item = itemId ? catalogById[itemId] : null;
+      const resolvedBrand = (item && item.brand) || brand || 'Multiple / All Brands';
+
+      if (item) {
+        resetReusableImg(selectedThumb, item.image, item.brand, item.title);
+        selectedBrandEl.textContent = `${item.brand} • ${item.subcategory}`;
+        selectedTitleEl.textContent = item.title;
+        selectedBanner.classList.remove('hidden');
+
+        inqBrand.value = resolvedBrand;
+        inqSubject.value = item.title;
+        inqMessage.value = item.inquiryPrompt;
+      } else {
+        selectedBanner.classList.add('hidden');
+        inqBrand.value = resolvedBrand;
+      }
+
+      // Smooth scroll to #inquire
+      const inquireSection = document.getElementById('inquire');
+      if (inquireSection) {
+        inquireSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      // Brief cognac ring highlight animation
+      inquiryFormCard.classList.add('ring-2', 'ring-cognac/80', 'shadow-xl');
+      clearTimeout(highlightTimer);
+      highlightTimer = setTimeout(() => {
+        inquiryFormCard.classList.remove('ring-2', 'ring-cognac/80', 'shadow-xl');
+      }, 1900);
+
+      // Focus Full Name input
+      setTimeout(() => {
+        inqName.focus({ preventScroll: true });
+      }, 500);
+    }
+
+    // Clear selected piece banner
+    clearSelectedBtn.addEventListener('click', () => {
+      selectedBanner.classList.add('hidden');
+      inqBrand.value = 'Multiple / All Brands';
+      inqSubject.value = '';
+      inqMessage.value = '';
+      showToast('Selected piece cleared.');
+    });
+
+    // Build formatted inquiry text
+    function buildFormattedInquiry() {
+      const name = inqName.value.trim() || '(Not provided)';
+      const contact = inqContact.value.trim() || '(Not provided)';
+      const brand = inqBrand.value;
+      const subject = inqSubject.value.trim() || 'General Inquiry';
+      const message = inqMessage.value.trim();
+
+      return {
+        subjectLine: `[${brand}] ${subject} — ${name}`,
+        body:
+          `Hello Jandje Collective,\n\n` +
+          `Name: ${name}\n` +
+          `Contact: ${contact}\n` +
+          `Brand: ${brand}\n` +
+          `Item / Subject: ${subject}\n\n` +
+          `Message:\n${message}\n\n` +
+          `Sent via Jandje Collective Website`,
+      };
+    }
+
+    // 1. Send via Email (mailto)
+    inquiryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      if (!inqName.value.trim() || !inqContact.value.trim() || !inqMessage.value.trim()) {
+        formError.textContent = 'Please enter your full name, contact number or email, and message before sending.';
+        formError.classList.remove('hidden');
+        return;
+      }
+
+      formError.classList.add('hidden');
+      const { subjectLine, body } = buildFormattedInquiry();
+      const mailtoUrl = `mailto:jandje.creativ@gmail.com?subject=${encodeURIComponent(subjectLine)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailtoUrl;
+      showToast('Opening your email app with your tailored inquiry...');
+    });
+
+    // 2. Copy Inquiry Message
+    copyFormBtn.addEventListener('click', () => {
+      if (!inqMessage.value.trim() && !inqSubject.value.trim()) {
+        formError.textContent = 'Please select a piece or enter a message to copy.';
+        formError.classList.remove('hidden');
+        return;
+      }
+
+      formError.classList.add('hidden');
+      const { body } = buildFormattedInquiry();
+      const copied = copyTextToClipboard(body);
+      if (copied) {
+        showToast('Tailored inquiry copied! Paste it into Messenger or SMS.');
+      } else {
+        showToast('Could not copy automatically. Please copy your message manually.');
+      }
+    });
+
+    // 3. Message on Facebook (copies tailored message + opens FB page)
+    fbMessageBtn.addEventListener('click', () => {
+      formError.classList.add('hidden');
+      const hasDetails = inqMessage.value.trim() || inqSubject.value.trim();
+
+      if (hasDetails) {
+        const { body } = buildFormattedInquiry();
+        copyTextToClipboard(body);
+        showToast('Tailored inquiry copied — paste it right into our Facebook chat!');
+      } else {
+        showToast('Opening Jandje Collective on Facebook...');
+      }
+
+      window.open(FB_PAGE_URL, '_blank', 'noopener,noreferrer');
+    });
+  </script>
 </body>
 </html>
