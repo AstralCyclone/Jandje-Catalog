@@ -1,203 +1,219 @@
-// Optional: Paste your Supabase details once ready
-const SUPABASE_URL = "";
-const SUPABASE_ANON_KEY = "";
+// 1. Supabase Configuration (Safe publishable key only)
+const SUPABASE_URL = "https://edqodwbhfhqouvnurloi.supabase.co";
+const SUPABASE_KEY = "sb_publishable_mS90S89XPSWlIkEcK4dbnA_agwLMAH4";
+const REST_BASE = `${SUPABASE_URL}/rest/v1`;
+
+// 2. Store & Messenger Configuration
 const FB_PAGE_URL = "https://www.facebook.com/share/1JtDPgkNf3/";
+const HEADERS = {
+  apikey: SUPABASE_KEY,
+  Authorization: `Bearer ${SUPABASE_KEY}`,
+  "Content-Type": "application/json",
+};
 
-// Fallback products (Creativ shirts/polos ordered before hoodies)
-const FALLBACK_PRODUCTS = [
-  {
-    id: "creativ-1",
-    brand: "Creativ",
-    category: "Polo Shirts",
-    name: "Custom Dri-Fit Polo Shirt",
-    description: "Breathable team and corporate uniforms with custom embroidery or sublimation.",
-    image_url: "https://placehold.co/600x450?text=Creativ+Polo+Shirt",
-    sort_order: 1,
-  },
-  {
-    id: "creativ-2",
-    brand: "Creativ",
-    category: "Shirts",
-    name: "Custom Event & Club Tee",
-    description: "Full-sublimation or vinyl print shirts tailored for organizations and events.",
-    image_url: "https://placehold.co/600x450?text=Creativ+Custom+Shirt",
-    sort_order: 2,
-  },
-  {
-    id: "creativ-3",
-    brand: "Creativ",
-    category: "Hoodies",
-    name: "Custom Heavyweight Hoodie",
-    description: "Warm, structured fleece hoodies customized for teams and brands.",
-    image_url: "https://placehold.co/600x450?text=Creativ+Hoodie",
-    sort_order: 3,
-  },
-  {
-    id: "habi-1",
-    brand: "HABI",
-    category: "Shirts",
-    name: "HABI CORE Classic Tee",
-    description: "Minimalist everyday tee cut for comfort and clean layering.",
-    image_url: "https://placehold.co/600x450?text=HABI+CORE+Tee",
-    sort_order: 4,
-  },
-  {
-    id: "yari-1",
-    brand: "YARI del Cuero",
-    category: "Bags",
-    name: "YARI Shoulder Bag",
-    description: "Crafted leather shoulder bag built for daily carry and clean styling.",
-    image_url: "https://placehold.co/600x450?text=YARI+Shoulder+Bag",
-    sort_order: 5,
-  },
-];
-
-let products = [...FALLBACK_PRODUCTS];
+let allProducts = [];
 let activeBrand = "All";
-let bag = [];
+let inquiryBag = JSON.parse(localStorage.getItem("jandje_bag") || "[]");
 
-const productGrid = document.getElementById("productGrid");
-const bagCount = document.getElementById("bagCount");
-const bagItems = document.getElementById("bagItems");
-const bagDrawer = document.getElementById("bagDrawer");
-const bagBackdrop = document.getElementById("bagBackdrop");
-const selectedItemsField = document.getElementById("selectedItemsField");
-const formStatus = document.getElementById("formStatus");
-
-document.getElementById("year").textContent = new Date().getFullYear();
-
+// 3. Load Products Live from Supabase
 async function loadProducts() {
-  if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
-    renderProducts();
-    return;
-  }
+  const grid = document.getElementById("product-grid");
+  if (!grid) return;
+
+  grid.innerHTML = `<p style="grid-column: 1/-1; text-align:center;">Loading catalog...</p>`;
+
   try {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/products?in_stock=eq.true&order=sort_order.asc`, {
-      headers: {
-        apikey: SUPABASE_ANON_KEY,
-        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-      },
-    });
-    if (res.ok) {
-      const data = await res.json();
-      if (data.length) products = data;
-    }
+    // Orders by sort_order so Creativ shirts/polos stay above hoodies
+    const res = await fetch(
+      `${REST_BASE}/products?select=*&order=sort_order.asc,created_at.desc`,
+      { headers: HEADERS }
+    );
+
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    allProducts = await res.json();
+    renderProducts();
   } catch (err) {
-    console.warn("Using fallback catalog:", err);
+    console.error("Failed to load products:", err);
+    grid.innerHTML = `<p style="grid-column: 1/-1; text-align:center; color:#9A5B32;">Unable to load catalog right now. Please refresh or message us on Facebook.</p>`;
   }
+}
+
+// 4. Filter & Render Product Cards
+function filterBrand(brand) {
+  activeBrand = brand;
+  document.querySelectorAll("[data-brand-tab]").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.brandTab === brand);
+  });
   renderProducts();
 }
 
 function renderProducts() {
-  const filtered = activeBrand === "All"
-    ? products
-    : products.filter((p) => p.brand === activeBrand);
+  const grid = document.getElementById("product-grid");
+  if (!grid) return;
 
-  productGrid.innerHTML = filtered
-    .map(
-      (p) => `
-      <article class="card">
-        <img class="card-img" src="${p.image_url}" alt="${p.name}" loading="lazy" />
-        <div class="card-body">
-          <span class="card-meta">${p.brand} • ${p.category}</span>
-          <h3 class="card-title">${p.name}</h3>
-          <p class="card-desc">${p.description || ""}</p>
-          <div class="card-actions">
-            <button class="btn btn-primary" onclick="addToBag('${p.id}')">Add to Bag</button>
-            <a class="btn btn-outline" href="${FB_PAGE_URL}" target="_blank" rel="noopener">FB Inquire</a>
-          </div>
-        </div>
-      </article>`
-    )
-    .join("");
-}
+  const filtered =
+    activeBrand === "All"
+      ? allProducts
+      : allProducts.filter((p) => p.brand === activeBrand);
 
-window.addToBag = function (id) {
-  const item = products.find((p) => p.id === id);
-  if (!item) return;
-  const existing = bag.find((b) => b.id === id);
-  if (existing) existing.qty += 1;
-  else bag.push({ id: item.id, name: `${item.brand} - ${item.name}`, qty: 1 });
-  updateBagUI();
-  toggleBag(true);
-};
-
-window.removeFromBag = function (id) {
-  bag = bag.filter((b) => b.id !== id);
-  updateBagUI();
-};
-
-function updateBagUI() {
-  bagCount.textContent = bag.reduce((sum, i) => sum + i.qty, 0);
-  if (!bag.length) {
-    bagItems.innerHTML = `<p style="color:#5c5c5c;font-size:0.9rem;">Your Inquiry Bag is empty.</p>`;
+  if (filtered.length === 0) {
+    grid.innerHTML = `<p style="grid-column: 1/-1; text-align:center;">No products found for ${activeBrand}.</p>`;
     return;
   }
-  bagItems.innerHTML = bag
+
+  grid.innerHTML = filtered
     .map(
-      (i) => `
-      <div class="bag-item">
-        <span>${i.name} (x${i.qty})</span>
-        <button class="icon-btn" onclick="removeFromBag('${i.id}')" aria-label="Remove">&times;</button>
-      </div>`
+      (p) => `
+      <article class="product-card" data-brand="${p.brand}">
+        <div class="product-image-wrap">
+          <img src="${p.image_url}" alt="${p.name}" loading="lazy" />
+          ${!p.in_stock ? `<span class="badge-soldout">Sold Out</span>` : ""}
+        </div>
+        <div class="product-info">
+          <span class="product-meta">${p.brand} • ${p.category}</span>
+          <h3 class="product-title">${p.name}</h3>
+          ${p.description ? `<p class="product-desc">${p.description}</p>` : ""}
+          <p class="product-price">${p.price ? `₱${Number(p.price).toLocaleString()}` : "Inquire for pricing"}</p>
+          <div class="product-actions">
+            <button
+              class="btn-primary"
+              ${!p.in_stock ? "disabled" : ""}
+              onclick='addToBag(${JSON.stringify({
+                id: p.id,
+                name: p.name,
+                brand: p.brand,
+                price: p.price,
+              })})'
+            >
+              ${p.in_stock ? "Add to Inquiry Bag" : "Out of Stock"}
+            </button>
+            <a
+              class="btn-secondary"
+              href="${FB_PAGE_URL}"
+              target="_blank"
+              rel="noopener noreferrer"
+              onclick="copyInquiryPrompt('${p.name.replace(/'/g, "\\'")}', '${p.brand}')"
+            >
+              Inquire on FB
+            </a>
+          </div>
+        </div>
+      </article>
+    `
     )
     .join("");
 }
 
-function toggleBag(open) {
-  bagDrawer.classList.toggle("open", open);
-  bagBackdrop.classList.toggle("open", open);
+// 5. Inquiry Bag Logic
+function addToBag(item) {
+  const existing = inquiryBag.find((i) => i.id === item.id);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    inquiryBag.push({ ...item, qty: 1 });
+  }
+  saveBag();
+  updateBagUI();
 }
 
-document.getElementById("bagToggle").addEventListener("click", () => toggleBag(true));
-document.getElementById("closeBag").addEventListener("click", () => toggleBag(false));
-bagBackdrop.addEventListener("click", () => toggleBag(false));
+function updateQty(id, delta) {
+  const item = inquiryBag.find((i) => i.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) {
+    inquiryBag = inquiryBag.filter((i) => i.id !== id);
+  }
+  saveBag();
+  updateBagUI();
+}
 
-document.getElementById("proceedInquiry").addEventListener("click", () => {
-  selectedItemsField.value = bag.map((i) => `${i.name} (x${i.qty})`).join("\n");
-  toggleBag(false);
-  document.getElementById("inquiry").scrollIntoView({ behavior: "smooth" });
-});
+function saveBag() {
+  localStorage.setItem("jandje_bag", JSON.stringify(inquiryBag));
+}
 
-document.querySelectorAll(".tab").forEach((tab) => {
-  tab.addEventListener("click", () => {
-    document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
-    tab.classList.add("active");
-    activeBrand = tab.dataset.brand;
-    renderProducts();
-  });
-});
+function updateBagUI() {
+  const countEl = document.getElementById("bag-count");
+  const listEl = document.getElementById("bag-items");
+  const totalQty = inquiryBag.reduce((sum, i) => sum + i.qty, 0);
 
-document.getElementById("inquiryForm").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const payload = {
-    customer_name: document.getElementById("custName").value.trim(),
-    contact_info: document.getElementById("custContact").value.trim(),
-    items: bag.length ? bag : [{ name: selectedItemsField.value.trim(), qty: 1 }],
-    notes: document.getElementById("custNotes").value.trim(),
-  };
+  if (countEl) countEl.textContent = totalQty;
+  if (!listEl) return;
 
-  if (SUPABASE_URL && SUPABASE_ANON_KEY) {
-    try {
-      await fetch(`${SUPABASE_URL}/rest/v1/inquiries`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          apikey: SUPABASE_ANON_KEY,
-          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-        },
-        body: JSON.stringify(payload),
-      });
-    } catch (err) {
-      console.error("Inquiry save failed:", err);
-    }
+  if (inquiryBag.length === 0) {
+    listEl.innerHTML = `<p>Your inquiry bag is empty.</p>`;
+    return;
   }
 
-  formStatus.textContent = "Inquiry received! We'll reach out shortly (8AM–8PM daily).";
-  e.target.reset();
-  bag = [];
-  updateBagUI();
-});
+  listEl.innerHTML = inquiryBag
+    .map(
+      (i) => `
+      <div class="bag-row">
+        <div>
+          <strong>${i.name}</strong>
+          <small>${i.brand}</small>
+        </div>
+        <div class="bag-qty">
+          <button onclick="updateQty('${i.id}', -1)">−</button>
+          <span>${i.qty}</span>
+          <button onclick="updateQty('${i.id}', 1)">+</button>
+        </div>
+      </div>
+    `
+    )
+    .join("");
+}
 
-loadProducts();
-updateBagUI();
+// 6. Submit Inquiry Straight to Supabase
+async function submitInquiry(event) {
+  event.preventDefault();
+  const form = event.target;
+  const statusEl = document.getElementById("inquiry-status");
+
+  const payload = {
+    customer_name: form.customer_name.value.trim(),
+    contact_info: form.contact_info.value.trim(),
+    brand: activeBrand === "All" ? "Multiple / General" : activeBrand,
+    items: inquiryBag,
+    notes: form.notes.value.trim(),
+    status: "new",
+  };
+
+  if (statusEl) statusEl.textContent = "Sending inquiry...";
+
+  try {
+    const res = await fetch(`${REST_BASE}/inquiries`, {
+      method: "POST",
+      headers: { ...HEADERS, Prefer: "return=minimal" },
+      body: JSON.stringify(payload),
+    });
+
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+    inquiryBag = [];
+    saveBag();
+    updateBagUI();
+    form.reset();
+    if (statusEl) {
+      statusEl.textContent = "Inquiry sent! We'll reach out via your contact info or Messenger shortly.";
+    }
+  } catch (err) {
+    console.error("Inquiry error:", err);
+    if (statusEl) {
+      statusEl.textContent = "Could not submit inquiry. Please message us directly on Facebook.";
+    }
+  }
+}
+
+// Copies product name to clipboard for quick pasting into your Messenger AI bot
+function copyInquiryPrompt(name, brand) {
+  const text = `Hi! I'd like to inquire about ${name} (${brand}).`;
+  navigator.clipboard?.writeText(text).catch(() => {});
+}
+
+// 7. Initialize on Page Load
+document.addEventListener("DOMContentLoaded", () => {
+  loadProducts();
+  updateBagUI();
+  const form = document.getElementById("inquiry-form");
+  if (form) form.addEventListener("submit", submitInquiry);
+});
