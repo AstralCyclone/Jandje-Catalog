@@ -52,7 +52,8 @@
     }
 
     // Dynamic copyright year
-    document.getElementById('current-year').textContent = new Date().getFullYear();
+    const yearEl = document.getElementById('current-year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
 
     // -------------------- Smart Image Fallback with Extension Retry --------------------
     function handleImageError(img) {
