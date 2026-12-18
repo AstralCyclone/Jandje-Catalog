@@ -11,7 +11,12 @@
     function resolveImageUrl(path) {
       if (!path) return '';
       if (path.startsWith('http://') || path.startsWith('https://')) return path;
-      return SUPABASE_STORAGE_BASE + path.replace(/^images\//, '');
+      const mapped = path
+        .replace(/^images\//, '')
+        .replace(/^creativ-custom\//, 'creativ/')
+        .replace(/^habi-classics\//, 'habi/')
+        .replace(/^yari-shoulder-bag\//, 'yari/');
+      return SUPABASE_STORAGE_BASE + mapped;
     }
 
     async function saveInquiryToSupabase() {
